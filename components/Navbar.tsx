@@ -68,7 +68,7 @@ export default function Navbar() {
           <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center">
             <Image
               src="/images/logo.png"
-              alt="Sugarcane Studio"
+              alt="Sugarcane Films & Studios"
               width={150}
               height={60}
               priority

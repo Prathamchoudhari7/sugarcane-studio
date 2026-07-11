@@ -5,14 +5,12 @@ import ServicesSection from "@/components/ServicesSection";
 import BottomNav from "@/components/BottomNav";
 import MovingStrip from "@/components/MovingStrip";
 import PhilosophySection from "@/components/PhilosophySection";
-import FooterSection from "@/components/FooterSection";
 
 export default function Home() {
   return (
     <main className="bg-black text-white">
 
-      <Navbar />
-
+      {/* Shared Global Navigation Layout wraps these natively */}
       <HeroSlider />
 
       <WelcomeSection />
@@ -22,10 +20,6 @@ export default function Home() {
       <ServicesSection />
 
       <PhilosophySection />
-      
-      <FooterSection />
-
-      <BottomNav />
 
     </main>
   );

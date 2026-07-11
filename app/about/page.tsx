@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import {
   ArrowUpRight,
   Phone,
@@ -10,9 +11,21 @@ import {
 
 import { motion } from "framer-motion";
 
+// Premium Fonts Configuration
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+});
+
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-black text-white overflow-hidden">
+    <main className={`min-h-screen bg-black text-white antialiased overflow-hidden selection:bg-yellow-400 selection:text-black ${inter.className}`}>
 
       {/* TOP GRADIENT */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(250,204,21,0.08),transparent_45%)] pointer-events-none" />
@@ -55,31 +68,33 @@ export default function AboutPage() {
               className="
                 mb-5
                 text-[10px]
+                font-bold
                 uppercase
-                tracking-[6px]
+                tracking-[0.25em]
                 text-yellow-400
-
-                md:text-xs
               "
             >
-              About • Est. 2023
+              Sugarcane Portfolio • Est. 2023
             </p>
 
             <h1
-              className="
+              className={`
                 max-w-2xl
                 text-5xl
-                font-semibold
-                leading-[1.05]
+                font-medium
+                leading-[1.1]
+                tracking-tight
+                text-neutral-100
 
                 sm:text-6xl
                 lg:text-7xl
-              "
+                ${cormorant.className}
+              `}
             >
               Sweet stories.
               <br />
 
-              <span className="italic text-yellow-400">
+              <span className="italic font-normal text-yellow-400">
                 Sharp frames.
               </span>
             </h1>
@@ -88,10 +103,11 @@ export default function AboutPage() {
               className="
                 mt-8
                 max-w-xl
-                text-sm
-                leading-7
-                text-white/70
-
+                text-[15px]
+                font-normal
+                tracking-wide
+                leading-relaxed
+                text-neutral-400
                 md:text-base
               "
             >
@@ -122,7 +138,7 @@ export default function AboutPage() {
                   150+
                 </h3>
 
-                <p className="mt-2 text-[11px] tracking-[3px] text-white/50 uppercase">
+                <p className="mt-2 text-[10px] font-bold tracking-widest text-white/50 uppercase">
                   Shoots
                 </p>
               </div>
@@ -132,7 +148,7 @@ export default function AboutPage() {
                   6
                 </h3>
 
-                <p className="mt-2 text-[11px] tracking-[3px] text-white/50 uppercase">
+                <p className="mt-2 text-[10px] font-bold tracking-widest text-white/50 uppercase">
                   Sets
                 </p>
               </div>
@@ -142,7 +158,7 @@ export default function AboutPage() {
                   ₹999
                 </h3>
 
-                <p className="mt-2 text-[11px] tracking-[3px] text-white/50 uppercase">
+                <p className="mt-2 text-[10px] font-bold tracking-widest text-white/50 uppercase">
                   Per Hour
                 </p>
               </div>
@@ -166,6 +182,7 @@ export default function AboutPage() {
                 rounded-[36px]
                 bg-yellow-400/20
                 blur-3xl
+                pointer-events-none
               "
             />
 
@@ -211,8 +228,9 @@ export default function AboutPage() {
                 <p
                   className="
                     text-[10px]
+                    font-bold
                     uppercase
-                    tracking-[5px]
+                    tracking-[0.25em]
                     text-yellow-400
                   "
                 >
@@ -231,15 +249,17 @@ export default function AboutPage() {
 
                   <div>
                     <h2
-                      className="
+                      className={`
                         text-3xl
-                        font-bold
+                        font-light
+                        tracking-tight
 
                         md:text-5xl
-                      "
+                        ${cormorant.className}
+                      `}
                     >
                       Siddhesh{" "}
-                      <span className="italic text-yellow-400">
+                      <span className="italic font-normal text-yellow-400">
                         Dalvi.
                       </span>
                     </h2>
@@ -250,7 +270,7 @@ export default function AboutPage() {
                       150+
                     </h3>
 
-                    <p className="text-[10px] uppercase tracking-[4px] text-white/50">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-white/50">
                       Shoots
                     </p>
                   </div>
@@ -277,8 +297,9 @@ export default function AboutPage() {
             className="
               mb-5
               text-[10px]
+              font-bold
               uppercase
-              tracking-[6px]
+              tracking-[0.25em]
               text-yellow-400
             "
           >
@@ -286,17 +307,19 @@ export default function AboutPage() {
           </p>
 
           <h2
-            className="
+            className={`
               max-w-3xl
               text-4xl
-              font-semibold
+              font-light
+              tracking-tight
               leading-tight
 
               md:text-6xl
-            "
+              ${cormorant.className}
+            `}
           >
             Three things we{" "}
-            <span className="italic text-yellow-400">
+            <span className="italic font-normal text-yellow-400">
               promise.
             </span>
           </h2>
@@ -355,16 +378,17 @@ export default function AboutPage() {
                     bg-yellow-400
                     text-black
                     font-bold
+                    text-sm
                   "
                 >
                   0{index + 1}
                 </div>
 
-                <h3 className="mt-6 text-2xl font-semibold">
+                <h3 className={`mt-6 text-2xl font-light tracking-tight text-neutral-100 ${cormorant.className}`}>
                   {item.title}
                 </h3>
 
-                <p className="mt-4 text-sm leading-7 text-white/70">
+                <p className="mt-4 text-[14px] font-normal tracking-wide leading-relaxed text-white/55">
                   {item.text}
                 </p>
 
@@ -387,8 +411,9 @@ export default function AboutPage() {
             className="
               mb-5
               text-[10px]
+              font-bold
               uppercase
-              tracking-[6px]
+              tracking-[0.25em]
               text-yellow-400
             "
           >
@@ -396,15 +421,17 @@ export default function AboutPage() {
           </p>
 
           <h2
-            className="
+            className={`
               text-4xl
-              font-semibold
+              font-light
+              tracking-tight
 
               md:text-6xl
-            "
+              ${cormorant.className}
+            `}
           >
             Say hello to{" "}
-            <span className="italic text-yellow-400">
+            <span className="italic font-normal text-yellow-400">
               Sugarcane.
             </span>
           </h2>
@@ -458,11 +485,11 @@ export default function AboutPage() {
                 </div>
 
                 <div>
-                  <p className="text-xs uppercase tracking-[4px] text-white/40">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">
                     WhatsApp
                   </p>
 
-                  <h3 className="mt-1 text-lg font-medium">
+                  <h3 className="mt-1 text-lg font-medium tracking-wide">
                     +91 9820904680
                   </h3>
                 </div>
@@ -507,7 +534,7 @@ export default function AboutPage() {
                 </div>
 
                 <div>
-                  <p className="text-xs uppercase tracking-[4px] text-white/40">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">
                     Email
                   </p>
 
@@ -516,6 +543,8 @@ export default function AboutPage() {
                       mt-1
                       break-all
                       text-sm
+                      font-medium
+                      tracking-wide
 
                       md:text-lg
                     "
@@ -565,7 +594,7 @@ export default function AboutPage() {
                 </div>
 
                 <div>
-                  <p className="text-xs uppercase tracking-[4px] text-white/40">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">
                     Studio
                   </p>
 
@@ -574,7 +603,9 @@ export default function AboutPage() {
                       mt-2
                       max-w-xl
                       text-sm
-                      leading-7
+                      font-normal
+                      tracking-wide
+                      leading-relaxed
                       text-white/80
                     "
                   >
