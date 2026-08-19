@@ -71,7 +71,7 @@ export default function WelcomeSection() {
               md:text-base
             "
           >
-            Stories in frame. Crafted with sweetness. We are a cinematic photo + video studio in Pune,
+            Stories in frame. Crafted with sweetness. We are a cinematic photo + video studio in mumbai,
             creating premium visuals for brands, portraits, reels and commercial films.
           </motion.p>
 
