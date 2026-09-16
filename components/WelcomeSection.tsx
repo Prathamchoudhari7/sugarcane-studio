@@ -77,9 +77,10 @@ export default function WelcomeSection() {
                 href="https://wa.me/919820904680"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-green-deep px-9 py-4 text-green-deep transition-all duration-300 hover:bg-green-deep hover:text-cream"
+                className="flex items-center gap-3 rounded-full border-2 border-green-deep px-9 py-3.5 text-green-deep transition-all duration-300 hover:scale-[1.03] hover:bg-green-deep hover:text-cream hover:shadow-[0_18px_34px_-10px_rgba(58,92,42,0.45)]"
               >
                 Book a shoot
+                <ArrowUpRight size={16} strokeWidth={2.5} />
               </a>
             </Magnetic>
           </motion.div>
