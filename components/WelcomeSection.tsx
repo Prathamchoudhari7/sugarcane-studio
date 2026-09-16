@@ -2,53 +2,40 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import Magnetic from "./Magnetic";
 
 export default function WelcomeSection() {
   return (
-    <section
-      className="relative overflow-hidden bg-black px-6 py-36 text-white md:px-12 lg:px-24 selection:bg-yellow-400 selection:text-black font-sans"
-      style={{ fontFamily: "var(--font-manrope), sans-serif" }}
-    >
+    <section className="relative overflow-hidden bg-cream px-6 py-32 text-ink md:px-12 lg:px-24 md:py-40 selection:bg-gold selection:text-ink font-body">
       {/* BACKGROUND GLOW */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(250,204,21,0.05),transparent_60%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(58,92,42,0.06),transparent_60%)] pointer-events-none" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="text-left md:flex md:flex-col md:items-center md:text-center">
-          
+
           {/* SMALL TEXT */}
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="mb-8 text-[11px] uppercase tracking-[0.3em] text-yellow-400 font-bold"
+            className="mb-8 text-[11px] uppercase tracking-[0.3em] text-gold-muted font-bold"
           >
             Welcome to Sugarcane Films & Studios
           </motion.p>
 
-          {/* HEADING USING PREMIUM SERIF FONT */}
+          {/* HEADING */}
           <motion.h2
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1 }}
-            className="
-              max-w-3xl
-              text-5xl
-              font-medium
-              leading-[1.2]
-              tracking-tight
-              text-neutral-100
-              sm:text-6xl
-              md:max-w-5xl
-              lg:text-7xl
-            "
-            style={{ fontFamily: "var(--font-playfair), serif" }}
+            className="max-w-3xl font-display text-5xl font-normal leading-[1.2] tracking-tight text-ink sm:text-6xl md:max-w-5xl lg:text-7xl"
           >
             Where Creativity{" "}
             <span className="block mt-4 md:hidden" />
             <br className="hidden md:block" />
-            <span className="italic font-normal text-yellow-400">tastes</span>{" "}
+            <span className="italic font-medium text-green-deep">tastes</span>{" "}
             sweeter.
           </motion.h2>
 
@@ -58,21 +45,11 @@ export default function WelcomeSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="
-              mt-12
-              md:mt-14
-              max-w-xl
-              text-[15px]
-              font-normal
-              tracking-wider
-              leading-loose
-              text-neutral-400
-              md:max-w-3xl
-              md:text-base
-            "
+            className="mt-12 md:mt-14 max-w-xl text-[15px] font-normal tracking-wide leading-loose text-ink/60 md:max-w-3xl md:text-base"
           >
-            Stories in frame. Crafted with sweetness. We are a cinematic photo + video studio in mumbai,
-            creating premium visuals for brands, portraits, reels and commercial films.
+            A cinematic photo + video studio in Mumbai (Wadala) for rentals, photography,
+            videography &amp; editing — delivering complete production for brands, creators,
+            portraits, reels, podcasts and commercial films.
           </motion.p>
 
           {/* BUTTONS */}
@@ -84,48 +61,27 @@ export default function WelcomeSection() {
             className="mt-14 flex flex-wrap gap-5 md:justify-center text-xs tracking-widest uppercase font-bold"
           >
             {/* SEE OUR WORK → PORTFOLIO */}
-            <a
-              href="/portfolio"
-              className="
-                flex
-                items-center
-                gap-3
-                rounded-full
-                bg-yellow-400
-                px-9
-                py-4
-                text-black
-                transition-transform
-                duration-300
-                hover:scale-[1.03]
-              "
-            >
-              See our work
-              <ArrowUpRight size={16} strokeWidth={2.5} />
-            </a>
+            <Magnetic>
+              <a
+                href="/portfolio"
+                className="flex items-center gap-3 rounded-full bg-gold px-9 py-4 text-ink shadow-soft transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_18px_34px_-10px_rgba(244,208,62,0.55)]"
+              >
+                See our work
+                <ArrowUpRight size={16} strokeWidth={2.5} />
+              </a>
+            </Magnetic>
 
             {/* BOOK SHOOT → WHATSAPP */}
-            <a
-              href="https://wa.me/919820904680"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="
-                rounded-full
-                border
-                border-white/10
-                bg-white/[0.03]
-                px-9
-                py-4
-                text-white
-                backdrop-blur-xl
-                transition-all
-                duration-300
-                hover:border-yellow-400/30
-                hover:text-yellow-400
-              "
-            >
-              Book a shoot
-            </a>
+            <Magnetic>
+              <a
+                href="https://wa.me/919820904680"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-green-deep px-9 py-4 text-green-deep transition-all duration-300 hover:bg-green-deep hover:text-cream"
+              >
+                Book a shoot
+              </a>
+            </Magnetic>
           </motion.div>
         </div>
       </div>

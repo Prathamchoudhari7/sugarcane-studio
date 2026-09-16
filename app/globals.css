@@ -1,25 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ===========================
+     Sugarcane Brand Tokens
+  =========================== */
+  --green-deep: #3a5c2a;
+  --green-tint: #527a3d;
+  --ink: #12190d;
+  --ink-soft: #1c2814;
+  --gold: #f4d03e;
+  --gold-muted: #c4a10c;
+  --cream: #f6f1e2;
+  --cream-deep: #ece1c4;
+  --cream-line: #d8caa4;
+
+  --shadow-soft: 0 24px 48px -24px rgba(18, 25, 13, 0.45);
+  --shadow-card: 0 16px 32px -18px rgba(18, 25, 13, 0.28);
 }
 
 @theme inline {
   /* Colors */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-green-deep: var(--green-deep);
+  --color-green-tint: var(--green-tint);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-muted: var(--gold-muted);
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-cream-line: var(--cream-line);
 
-  /* Fonts */
-  --font-sans: var(--font-manrope);
-  --font-serif: var(--font-playfair);
-}
+  /* Fonts — one family sitewide per brand spec (Filson Pro stand-in) */
+  --font-display: var(--font-jost);
+  --font-body: var(--font-jost);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Radius system — used site-wide instead of one-off values */
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+
+  /* Shadows */
+  --shadow-soft: var(--shadow-soft);
+  --shadow-card: var(--shadow-card);
 }
 
 /* ===========================
@@ -28,25 +50,39 @@
 
 html {
   scroll-behavior: smooth;
-  font-family: var(--font-manrope);
+  font-family: var(--font-jost);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-manrope);
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-jost);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 /* Force Tailwind font utilities */
-.font-sans {
-  font-family: var(--font-manrope) !important;
+.font-display {
+  font-family: var(--font-jost) !important;
 }
 
-.font-serif {
-  font-family: var(--font-playfair) !important;
+.font-body {
+  font-family: var(--font-jost) !important;
+}
+
+/* ===========================
+   Custom Cursor
+   (only on devices that actually have one — never on touch)
+=========================== */
+
+@media (hover: hover) and (pointer: fine) {
+  body,
+  a,
+  button,
+  [role="button"] {
+    cursor: none;
+  }
 }
 
 /* ===========================
@@ -54,8 +90,8 @@ body {
 =========================== */
 
 ::selection {
-  background: #facc15;
-  color: #000;
+  background: var(--gold);
+  color: var(--ink);
 }
 
 /* ===========================
@@ -67,16 +103,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: var(--ink);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3f3f46;
+  background: var(--gold-muted);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #52525b;
+  background: var(--gold);
 }
 
 /* ===========================

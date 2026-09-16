@@ -14,16 +14,10 @@ const items = [
 
 export default function MovingStrip() {
   return (
-    <section
-      className="
-        overflow-hidden
-        bg-black
-        pt-2
-        pb-10
-        md:pt-4
-        md:pb-16
-      "
-    >
+    <section className="relative overflow-hidden bg-green-deep py-8 md:py-12">
+      {/* subtle depth so the band doesn't read as a flat color block */}
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/25 via-transparent to-ink/25 pointer-events-none" />
+
       <div className="relative overflow-hidden">
         <motion.div
           animate={{
@@ -34,59 +28,17 @@ export default function MovingStrip() {
             repeat: Infinity,
             ease: "linear",
           }}
-          className="
-            flex
-            w-max
-            whitespace-nowrap
-            will-change-transform
-          "
+          className="flex w-max whitespace-nowrap will-change-transform font-display"
         >
           {/* REPEAT MULTIPLE TIMES FOR SEAMLESS INFINITE LOOP */}
           {[...Array(4)].map((_, i) => (
-            <div
-              key={i}
-              className="
-                flex
-                items-center
-                gap-6
-                md:gap-10
-                pr-6
-                md:pr-10
-              "
-            >
+            <div key={i} className="flex items-center gap-6 md:gap-10 pr-6 md:pr-10">
               {items.map((item, index) => (
-                <div
-                  key={index}
-                  className="
-                    flex
-                    items-center
-                    gap-6
-                    md:gap-10
-                  "
-                >
-                  {/* Applied Premium Global Playfair Font token */}
-                  <span
-                    className="
-                      text-[28px]
-                      md:text-7xl
-                      font-medium
-                      tracking-wide
-                      text-white/80
-                    "
-                    style={{ fontFamily: "var(--font-playfair), serif" }}
-                  >
+                <div key={index} className="flex items-center gap-6 md:gap-10">
+                  <span className="text-[28px] md:text-7xl font-medium tracking-wide text-cream/85">
                     {item}
                   </span>
-
-                  <span
-                    className="
-                      text-yellow-400
-                      text-[28px]
-                      md:text-7xl
-                    "
-                  >
-                    •
-                  </span>
+                  <span className="text-gold text-[28px] md:text-7xl">•</span>
                 </div>
               ))}
             </div>

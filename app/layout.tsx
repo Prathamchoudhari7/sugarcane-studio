@@ -1,18 +1,21 @@
 import "./globals.css";
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Jost } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import BottomNav from "@/components/BottomNav";
+import Preloader from "@/components/Preloader";
+import CustomCursor from "@/components/CustomCursor";
+import PageTransition from "@/components/PageTransition";
 
-const manrope = Manrope({
+// Brand spec calls for Filson Pro (a paid font we don't have license files
+// for yet). Jost is the closest free stand-in — geometric, circular
+// counters, and — unlike most Filson-alikes on Google Fonts — a real
+// italic, which the site's accent-word treatment relies on. Swap the
+// import here for the licensed Filson Pro files whenever they arrive.
+const jost = Jost({
   subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  style: ["italic", "normal"],
-  variable: "--font-playfair",
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-jost",
 });
 
 export const metadata = {
@@ -34,15 +37,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${playfair.variable}`}>
+    <html lang="en" className={jost.variable}>
       {/* suppressHydrationWarning added here handles browser extension injection safely */}
       <body
-        className={`${manrope.className} bg-black text-white overflow-x-hidden antialiased`}
+        className={`${jost.className} bg-ink text-cream overflow-x-hidden antialiased`}
         suppressHydrationWarning
       >
+        <Preloader />
+        <CustomCursor />
         <Navbar />
         <main className="min-h-screen">
-          {children}
+          <PageTransition>{children}</PageTransition>
         </main>
         <BottomNav />
       </body>
