@@ -16,15 +16,16 @@ import {
   Music,
   Lightbulb,
   Wifi,
-  Speaker,
+  Bluetooth,
   Brush,
   Shirt,
-  Check,
+  Ruler,
+  Sun,
+  Droplet,
   Clock3,
   ArrowUpRight,
   ShieldAlert,
   ChevronDown,
-  BriefcaseBusiness,
 } from "lucide-react";
 import Magnetic from "@/components/Magnetic";
 
@@ -63,9 +64,9 @@ export default function ServicesPage() {
             </p>
 
             <h1 className="font-display text-5xl font-normal leading-[1.1] tracking-tight text-cream sm:text-6xl lg:text-7xl">
-              Your shoot.
+              Your Shoot.
               <br />
-              <span className="italic font-medium text-gold">Your setup.</span>
+              <span className="italic font-medium text-gold">Your Setup.</span>
             </h1>
 
             <p className="mt-8 max-w-xl text-[15px] font-normal tracking-wide leading-relaxed text-cream/70 md:text-base">
@@ -111,12 +112,12 @@ export default function ServicesPage() {
             >
               <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold-muted">Studio Tour</p>
               <h2 className="mt-4 font-display text-4xl font-light tracking-tight text-ink md:text-6xl">
-                See the space{" "}
-                <span className="italic font-medium text-green-deep">before you book.</span>
+                See The Space{" "}
+                <span className="italic font-medium text-green-deep">Before You Book.</span>
               </h2>
               <p className="mt-6 max-w-lg text-[15px] font-normal tracking-wide leading-relaxed text-ink/60">
                 A quick walkthrough of the sets, lighting and props waiting for you
-                inside Sugarcane — shot the way you&apos;d actually see it on a visit.
+                inside Sugarcane  shot the way you&apos;d actually see it on a visit.
               </p>
 
               <Link
@@ -133,7 +134,7 @@ export default function ServicesPage() {
 
       {/* ================= WHAT WE CAN SHOOT (STAGE) ================= */}
       <section className="relative overflow-hidden bg-green-deep">
-        {/* ambient grounding glow — keeps the green from reading as a flat fill */}
+        {/* ambient grounding glow  keeps the green from reading as a flat fill */}
         <div className="absolute left-1/2 top-0 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/3 rounded-full bg-ink/40 blur-[150px] pointer-events-none" />
         <div className="absolute right-0 bottom-0 h-[320px] w-[320px] translate-x-1/3 translate-y-1/3 rounded-full bg-gold/10 blur-[140px] pointer-events-none" />
 
@@ -145,8 +146,8 @@ export default function ServicesPage() {
           >
             <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold-muted">Capabilities</p>
             <h2 className="mt-4 font-display text-4xl font-light tracking-tight text-cream md:text-6xl">
-              What we can{" "}
-              <span className="italic font-medium text-gold">shoot in studio.</span>
+              What We Can{" "}
+              <span className="italic font-medium text-gold">Shoot In Studio.</span>
             </h2>
 
             <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -174,23 +175,24 @@ export default function ServicesPage() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
           >
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold-muted">Sugarcane</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold-muted">Equipments</p>
             <h2 className="mt-4 font-display text-4xl font-light tracking-tight text-ink md:text-6xl">
               Space{" "}
-              <span className="italic font-medium text-green-deep">&amp; amenities.</span>
+              <span className="italic font-medium text-green-deep">&amp; Amenities.</span>
             </h2>
 
-            {/* NOTE: placeholder wording — pending exact brochure copy */}
             <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
               {[
-                { icon: Sparkles, text: "400 sq.ft spatial volume" },
-                { icon: Lightbulb, text: "Unobstructed window lumens" },
-                { icon: Wifi, text: "Gigabit-tier pipeline network" },
-                { icon: Speaker, text: "Acoustic monitoring matrix" },
-                { icon: Brush, text: "High-spec vanity lounge" },
-                { icon: Shirt, text: "Wardrobe alteration suite" },
-                { icon: Check, text: "Bespoke studio backdrop array" },
-                { icon: BriefcaseBusiness, text: "Industrial hardware support" },
+                { icon: Ruler, text: "Dimensions: 400 sq.ft" },
+                { icon: Wifi, text: "High Speed Wi-Fi" },
+                { icon: Bluetooth, text: "Bluetooth Speaker" },
+                { icon: Shirt, text: "Steam Iron" },
+                { icon: Lightbulb, text: "Photography and Videography Lights" },
+                { icon: Sun, text: "Huge Window with Natural Light" },
+                { icon: Layers, text: "Multiple Paper Backgrounds" },
+                { icon: Package, text: "Props" },
+                { icon: Brush, text: "Makeup Room with Changing Area" },
+                { icon: Droplet, text: "Neat and Clean Washrooms" },
               ].map((item, index) => (
                 <div key={index} className="flex items-center gap-3.5 border p-5 rounded-md border-cream-line bg-cream-deep/50 backdrop-blur-xl transition-all duration-300 hover:border-green-deep/25">
                   <div className="p-2.5 text-gold shrink-0 rounded-sm bg-green-deep">
@@ -206,7 +208,7 @@ export default function ServicesPage() {
 
       {/* ================= TERMS & CONDITIONS + CTA (STAGE) ================= */}
       <section className="relative overflow-hidden bg-green-deep">
-        {/* ambient grounding glow — keeps the green from reading as a flat fill */}
+        {/* ambient grounding glow  keeps the green from reading as a flat fill */}
         <div className="absolute left-1/2 top-0 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/3 rounded-full bg-ink/40 blur-[150px] pointer-events-none" />
         <div className="absolute right-0 bottom-0 h-[320px] w-[320px] translate-x-1/3 translate-y-1/3 rounded-full bg-gold/10 blur-[140px] pointer-events-none" />
 
@@ -224,21 +226,22 @@ export default function ServicesPage() {
                 <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold-muted">Sugarcane</p>
                 <h2 className="mt-4 font-display text-4xl font-light tracking-tight text-cream md:text-6xl">
                   Terms{" "}
-                  <span className="italic font-medium text-gold">&amp; conditions.</span>
+                  <span className="italic font-medium text-gold">&amp; Conditions.</span>
                 </h2>
               </div>
               <ChevronDown size={22} className="text-cream/40" />
             </div>
 
-            {/* NOTE: placeholder wording — pending exact brochure copy */}
             <div className="mt-12 space-y-4">
               {[
-                "Minimum base operational schedule: 2 Hours",
-                "50% initial escrow retainer required to anchor slots",
-                "Pro-rata incremental calculation for overages",
-                "Standard structural liability guidelines enforced during production",
-                "Catering & outside crew integrations permitted under request",
-                "Complimentary base hardware configurations included in rental",
+                "Booking & Payment: A minimum booking duration of two hours is required. Reservations are confirmed upon full payment, and once confirmed, bookings cannot be cancelled or refunded.",
+                "Studio Timings: Booking time starts according to the client's declared time, regardless of when the shoot begins, and rental time ends when the client's team exits the studio.",
+                "Extra Hours: If the shoot exceeds 20 minutes past the scheduled end time, it will be counted and billed as an additional hour, chargeable at ₹1,000 per hour.",
+                "Equipment & Assistance: Studio rental excludes lighting assistance  equipment assistance requires prior notice and is chargeable.",
+                "Damages & Cleanliness: The client is fully responsible for all damages during the booking session, regardless of who caused them, and studio cleanliness must be maintained.",
+                "Studio Restrictions: Smoking, alcohol, drugs, painting, powder use, nailing or sticking anything on studio walls are strictly prohibited  only packed food is allowed.",
+                "Parking & Permissions: Parking is subject to availability. All necessary shooting permissions and any fines incurred during the shoot are the client's responsibility.",
+                "Studio Policies: Any misconduct or violation of studio policies may result in shoot cancellation without a refund.",
               ].map((rule, index) => (
                 <div key={index} className="flex items-start gap-4 border-b border-gold-muted/15 pb-5 last:border-0 last:pb-0">
                   <div className="mt-1 text-gold-muted shrink-0">
@@ -248,6 +251,10 @@ export default function ServicesPage() {
                 </div>
               ))}
             </div>
+
+            <p className="mt-8 text-[12px] font-normal italic tracking-wide leading-relaxed text-cream/45">
+              By confirming your booking, you acknowledge and accept the studio&apos;s terms and conditions.
+            </p>
           </motion.div>
 
           {/* ================= CTA ================= */}
@@ -260,7 +267,7 @@ export default function ServicesPage() {
             <div className="absolute right-0 top-0 w-60 h-60 rounded-full bg-cream/25 blur-3xl pointer-events-none" />
             <Clock3 size={28} className="mx-auto" />
             <h2 className="mt-6 font-display text-4xl font-light tracking-tight text-ink leading-none md:text-6xl">
-              Step into <span className="italic font-medium">Sugarcane.</span>
+              Step Into <span className="italic font-medium">Sugarcane.</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base font-medium tracking-wide text-ink/85">
               Your next story starts here.

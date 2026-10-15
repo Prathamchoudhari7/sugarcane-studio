@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Clock3 } from "lucide-react";
 import Magnetic from "@/components/Magnetic";
 
-// Fixed-scope session packages — for maternity, model, pre-wedding and
+// Fixed-scope session packages  for maternity, model, pre-wedding and
 // family portrait shoots.
 const portraitPackages = [
   { tier: "Basic", price: "₹7,499", features: ["2 Hrs Studio", "1 Outfit", "10 Photos Edit"] },
@@ -77,12 +77,12 @@ const hourlyTiers = [
   {
     label: "Bulk Bookings",
     price: "Contact us",
-    desc: "Multi-day or recurring bookings — ask for a custom rate.",
+    desc: "Multi-day or recurring bookings  ask for a custom rate.",
   },
   {
     label: "Other Rentals",
     price: "Contact us",
-    desc: "Equipment-only or off-menu requests — happy to work it out.",
+    desc: "Equipment-only or off-menu requests  happy to work it out.",
   },
 ];
 
@@ -116,18 +116,18 @@ export default function PlansPage() {
             <h1 className="font-display text-5xl font-normal leading-[1.1] tracking-tight text-cream sm:text-6xl lg:text-7xl">
               Production
               <br />
-              <span className="italic font-medium text-gold">plans.</span>
+              <span className="italic font-medium text-gold">Plans.</span>
             </h1>
 
             <p className="mt-8 max-w-xl text-[15px] font-normal tracking-wide leading-relaxed text-cream/70 md:text-base">
-              Fixed-scope packages for portraits and podcasts — pick a tier and
+              Fixed-scope packages for portraits and podcasts  pick a tier and
               we&apos;ll handle the rest.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* ================= PACKAGES — ONE SECTION, TWO PRODUCTION TYPES (GALLERY) ================= */}
+      {/* ================= PACKAGES  ONE SECTION, TWO PRODUCTION TYPES (GALLERY) ================= */}
       <section className="relative bg-cream text-ink">
         <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 lg:px-16">
           <motion.div
@@ -137,11 +137,11 @@ export default function PlansPage() {
           >
             <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold-muted">Studio Packages</p>
             <h2 className="mt-4 font-display text-4xl font-light tracking-tight text-ink md:text-6xl">
-              Pick your{" "}
-              <span className="italic font-medium text-green-deep">package.</span>
+              Pick Your{" "}
+              <span className="italic font-medium text-green-deep">Package.</span>
             </h2>
             <p className="mt-6 max-w-2xl text-sm font-normal leading-relaxed text-ink/55">
-              Fixed-scope packages for portrait sessions and podcast production —
+              Fixed-scope packages for portrait sessions and podcast production 
               every tier books straight to WhatsApp.
             </p>
 
@@ -253,6 +253,17 @@ export default function PlansPage() {
               </div>
             </div>
 
+            {/* ---- Customization & Bulk Discount Note ---- */}
+            <div className="mt-12 flex flex-col items-center gap-3 rounded-md border border-gold-muted/30 bg-green-deep/[0.04] px-6 py-6 text-center md:flex-row md:justify-center md:gap-6 md:py-5">
+              <p className="text-[13px] font-semibold tracking-wide text-ink">
+                We can customize your packages as per your requirements.
+              </p>
+              <span className="hidden h-4 w-px bg-ink/20 md:block" aria-hidden />
+              <p className="text-[13px] font-semibold tracking-wide text-green-deep">
+                Discount on bulk shoot bookings.
+              </p>
+            </div>
+
             <p className="mt-8 text-center text-[11px] font-medium uppercase tracking-wide text-ink/40">
               *Plus applicable GST
             </p>
@@ -260,7 +271,7 @@ export default function PlansPage() {
         </div>
       </section>
 
-      {/* ================= STUDIO RATES — ONE SECTION, TWO WAYS TO BOOK (GALLERY) ================= */}
+      {/* ================= STUDIO RATES  ONE SECTION, TWO WAYS TO BOOK (GALLERY) ================= */}
       <section className="relative bg-cream text-ink">
         <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 lg:px-16">
           <motion.div
@@ -270,12 +281,12 @@ export default function PlansPage() {
           >
             <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold-muted">Studio Rates</p>
             <h2 className="mt-4 font-display text-4xl font-light tracking-tight text-ink md:text-6xl">
-              Two ways{" "}
-              <span className="italic font-medium text-green-deep">to book.</span>
+              Two Ways{" "}
+              <span className="italic font-medium text-green-deep">To Book.</span>
             </h2>
             <p className="mt-6 max-w-2xl text-sm font-normal leading-relaxed text-ink/55">
               Pay by the hour for full flexibility, or lock in one of five fixed-rate
-              windows below — whichever fits your shoot better.
+              windows below  whichever fits your shoot better.
             </p>
 
             {/* ---- Hourly Rate ---- */}
@@ -413,7 +424,7 @@ export default function PlansPage() {
             <div className="absolute right-0 top-0 w-60 h-60 rounded-full bg-cream/25 blur-3xl pointer-events-none" />
             <Clock3 size={28} className="mx-auto" />
             <h2 className="mt-6 font-display text-4xl font-light tracking-tight text-ink leading-none md:text-6xl">
-              Found your <span className="italic font-medium">package?</span>
+              Found Your <span className="italic font-medium">Package?</span>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-[14px] font-normal tracking-wide leading-relaxed text-ink/75">
               Tell us which package you liked and we&apos;ll block the right setup,

@@ -9,7 +9,7 @@ export default function PortfolioPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedVideoCategory, setSelectedVideoCategory] = useState("All");
 
-  // Full taxonomy per client's brief — categories with no photos yet show a
+  // Full taxonomy per client's brief  categories with no photos yet show a
   // "coming soon" placeholder instead of disappearing, since these are on
   // the roadmap, not cut.
   const categories = [
@@ -26,7 +26,7 @@ export default function PortfolioPage() {
   ];
 
   const photos = [
-    // previously "Couple Shoot" — remapped, no dedicated category in the new list
+    // previously "Couple Shoot"  remapped, no dedicated category in the new list
     { src: "/images/CoupleShoot1.jpeg", category: "Wedding & Engagement Shoot" },
     { src: "/images/CoupleShoot2.jpeg", category: "Wedding & Engagement Shoot" },
     { src: "/images/CoupleShoot3.jpeg", category: "Wedding & Engagement Shoot" },
@@ -56,7 +56,7 @@ export default function PortfolioPage() {
     { src: "/images/Product1.png", category: "Product Shoot" },
   ];
 
-  // Best-guess category per video, inferred from its title — flag any of
+  // Best-guess category per video, inferred from its title  flag any of
   // these for correction, they weren't specified in the brief.
   const videos = [
     {
@@ -157,12 +157,12 @@ export default function PortfolioPage() {
           transition={{ duration: 0.9 }}
           className="max-w-2xl font-display text-4xl font-bold tracking-tight leading-[1.1] md:text-6xl text-cream"
         >
-          Crafted frames.
+          Crafted Frames.
           <br />
-          Cinematic stories.
+          Cinematic Stories.
           <br />
           <span className="italic font-medium text-gold">
-            Sharp frames.
+            Sharp Frames.
           </span>
         </motion.h1>
 

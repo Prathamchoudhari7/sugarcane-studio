@@ -40,10 +40,13 @@ export default function Navbar() {
 
   return (
     <>
-      {/* NAVBAR — off-white, not the dark stage color: gold text has too
+      {/* NAVBAR  off-white, not the dark stage color: gold text has too
           little contrast on a light bar, so the accent here is green-deep,
           same as every other cream ("gallery") surface on the site. */}
-      <header className="fixed top-0 left-0 z-50 w-full border-b border-cream-line bg-cream/92 shadow-soft backdrop-blur-xl">
+      <header
+        id="site-navbar"
+        className="fixed top-0 left-0 z-50 w-full border-b border-cream-line bg-cream/92 shadow-soft backdrop-blur-md"
+      >
         <div className="relative mx-auto flex h-[84px] max-w-7xl items-center justify-between px-5 md:px-10">
 
           {/* LEFT */}
@@ -97,6 +100,7 @@ export default function Navbar() {
             style={{ filter: "drop-shadow(0 4px 14px rgba(18,25,13,0.12))" }}
           >
             <Image
+              id="navbar-logo-target"
               src="/images/logo.png"
               alt="Sugarcane Films & Studios"
               width={160}

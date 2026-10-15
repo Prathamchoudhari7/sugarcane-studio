@@ -30,11 +30,11 @@
   --color-cream-deep: var(--cream-deep);
   --color-cream-line: var(--cream-line);
 
-  /* Fonts — one family sitewide per brand spec (Filson Pro stand-in) */
+  /* Fonts  one family sitewide per brand spec (Filson Pro stand-in) */
   --font-display: var(--font-jost);
   --font-body: var(--font-jost);
 
-  /* Radius system — used site-wide instead of one-off values */
+  /* Radius system  used site-wide instead of one-off values */
   --radius-sm: 10px;
   --radius-md: 20px;
   --radius-lg: 32px;
@@ -73,7 +73,7 @@ body {
 
 /* ===========================
    Custom Cursor
-   (only on devices that actually have one — never on touch)
+   (only on devices that actually have one  never on touch)
 =========================== */
 
 @media (hover: hover) and (pointer: fine) {

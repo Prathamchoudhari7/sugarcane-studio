@@ -92,9 +92,9 @@ export default function PhilosophySection() {
           variants={headlineVariant}
           className="font-display text-4xl font-medium leading-[1.2] tracking-tight max-w-sm sm:max-w-xl md:max-w-4xl md:text-7xl"
         >
-          Let’s create something{" "}
+          Let’s Create Something{" "}
           <span className="italic text-gold whitespace-nowrap block sm:inline">
-            sweet together.
+            Sweet Together.
           </span>
         </motion.h2>
 

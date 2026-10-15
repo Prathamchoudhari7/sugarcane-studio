@@ -3,7 +3,7 @@
 import { useRef, useState, ReactNode } from "react";
 import { motion } from "framer-motion";
 
-// Wraps a CTA so it pulls slightly toward the cursor within its own bounds —
+// Wraps a CTA so it pulls slightly toward the cursor within its own bounds 
 // snaps back with a spring on mouse-leave. Desktop-only by nature (no
 // pointermove on touch, so it's simply inert there).
 export default function Magnetic({

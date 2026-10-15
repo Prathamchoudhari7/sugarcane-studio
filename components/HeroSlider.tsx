@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade } from "swiper/modules";
 import {
@@ -13,6 +13,17 @@ import {
 
 import "swiper/css";
 import "swiper/css/effect-fade";
+
+import { PRELOADER_DONE_ATTR, PRELOADER_DONE_EVENT } from "./SugarcanePreloader";
+
+function subscribePreloaderDone(callback: () => void) {
+  window.addEventListener(PRELOADER_DONE_EVENT, callback);
+  return () => window.removeEventListener(PRELOADER_DONE_EVENT, callback);
+}
+
+function getPreloaderDoneSnapshot() {
+  return document.documentElement.hasAttribute(PRELOADER_DONE_ATTR);
+}
 
 const slides = [
   {
@@ -33,7 +44,7 @@ const slides = [
   },
   {
     image: "/images/hero3.jpg",
-    titleMain: "Wooden texture",
+    titleMain: "Wooden Texture",
     titleItalic: "Wall.",
     subtitle: "Wooden texture wall • Set 03",
     start: "50% center",
@@ -41,37 +52,48 @@ const slides = [
   },
   {
     image: "/images/hero4.jpg",
-    titleMain: "Curtains PURE WHITE",
-    titleItalic: "CURTAIN.",
-    subtitle: "Pure White Curtain Setup • Set 04",
+    titleMain: "Royal Frame",
+    titleItalic: "Wall.",
+    subtitle: "Royal Frame wall • Set 04",
     start: "50% center",
     end: "50% center",
   },
   {
     image: "/images/hero5.jpg",
-    titleMain: "CURTAIN OLIVE GREEN",
-    titleItalic: "CURTAIN.",
-    subtitle: "Olive Green Curtain Setup • Set 05",
+    titleMain: "Green Creative Corner",
+    titleItalic: "Wall.",
+    subtitle: "Green Creative Corner • Set 05",
     start: "50% center",
     end: "50% center",
   },
   {
     image: "/images/hero6.jpg",
-    titleMain: "CURTAIN Artistic BROWN",
-    titleItalic: "CURTAIN.",
-    subtitle: "Artistic Brown Curtain Setup • Set 06",
+    titleMain: "Makeup",
+    titleItalic: "Room",
+    subtitle: "Makeup room • Set 06",
     start: "50% center",
     end: "50% center",
   },
 ];
 
-// Fine film-grain texture, tiled as a background-image — keeps the stage
+// Fine film-grain texture, tiled as a background-image  keeps the stage
 // from ever reading as a flat color block.
 const GRAIN_URL =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>";
 
 export default function HeroSlider() {
   const sectionRef = useRef<HTMLElement>(null);
+
+  // Entrance text stays hidden until the preloader actually finishes —
+  // subscribing to its "done" attribute via useSyncExternalStore rather
+  // than an effect + setState, since the attribute is set by a sibling
+  // component outside React's own state tree (a textbook external store).
+  // getServerSnapshot returns false so server/first-client-paint agree.
+  const heroReady = useSyncExternalStore(
+    subscribePreloaderDone,
+    getPreloaderDoneSnapshot,
+    () => false
+  );
 
   // The whole stage fades and settles slightly as it scrolls out of view,
   // handing off to Welcome underneath.
@@ -82,7 +104,7 @@ export default function HeroSlider() {
   const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.2]);
   const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
 
-  // Cursor-reactive parallax drift (desktop only — no pointermove on touch).
+  // Cursor-reactive parallax drift (desktop only  no pointermove on touch).
   const mvX = useMotionValue(0);
   const mvY = useMotionValue(0);
   const panX = useSpring(useTransform(mvX, [-0.5, 0.5], [-14, 14]), {
@@ -158,19 +180,13 @@ export default function HeroSlider() {
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,rgba(244,208,62,0.12),transparent_45%)] pointer-events-none" />
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_100%,rgba(82,122,61,0.4),transparent_55%)] pointer-events-none" />
 
-                  {/* GRAIN */}
-                  <div
-                    className="absolute inset-0 opacity-[0.06] mix-blend-overlay pointer-events-none"
-                    style={{ backgroundImage: `url("${GRAIN_URL}")` }}
-                  />
-
                   {/* TYPOGRAPHY */}
                   <div className="absolute bottom-28 left-0 z-10 w-full px-8 md:px-16">
                     <div className="mx-auto max-w-5xl">
                       <motion.p
                         key={`sub-${isActive}-${index}`}
                         initial={{ opacity: 0, y: 20 }}
-                        animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                        animate={isActive && heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                         transition={{ duration: 1 }}
                         className="mb-6 text-[11px] font-bold uppercase tracking-[0.3em] text-gold md:text-xs"
                       >
@@ -182,7 +198,7 @@ export default function HeroSlider() {
                           <motion.span
                             key={`${index}-${wi}-${isActive}`}
                             initial={{ opacity: 0, y: 30 }}
-                            animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+                            animate={isActive && heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                             transition={{
                               duration: 0.8,
                               delay: 0.15 + wi * 0.08,
@@ -196,7 +212,7 @@ export default function HeroSlider() {
                         <span className="block mt-3" />
                         <motion.span
                           initial={{ opacity: 0, y: 30 }}
-                          animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+                          animate={isActive && heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                           transition={{
                             duration: 0.8,
                             delay: 0.15 + words.length * 0.08,
@@ -216,6 +232,15 @@ export default function HeroSlider() {
           );
         })}
       </Swiper>
+
+      {/* GRAIN — one shared overlay instead of one per slide (all 6 used to
+          sit in the DOM at once via the fade effect, each a separate
+          mix-blend-mode layer; that's real compositing cost for a texture
+          that's identical on every slide anyway). */}
+      <div
+        className="absolute inset-0 opacity-[0.06] mix-blend-overlay pointer-events-none"
+        style={{ backgroundImage: `url("${GRAIN_URL}")` }}
+      />
 
       {/* SCROLL CUE */}
       <motion.div

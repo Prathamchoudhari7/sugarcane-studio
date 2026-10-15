@@ -30,11 +30,12 @@ export default function BottomNav() {
 
   return (
     <div
+      id="site-bottomnav"
       className={`
         fixed bottom-3 left-1/2 z-50 flex md:hidden w-[92%] max-w-md
         -translate-x-1/2 items-center justify-around rounded-full
         border border-cream-line bg-cream/92 px-4 py-3.5
-        shadow-soft backdrop-blur-xl
+        shadow-soft backdrop-blur-md
         ${inter.className}
       `}
     >

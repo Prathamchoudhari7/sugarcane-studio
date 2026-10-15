@@ -35,8 +35,8 @@ export default function WelcomeSection() {
             Where Creativity{" "}
             <span className="block mt-4 md:hidden" />
             <br className="hidden md:block" />
-            <span className="italic font-medium text-green-deep">tastes</span>{" "}
-            sweeter.
+            <span className="italic font-medium text-green-deep">Tastes</span>{" "}
+            <span className="text-green-deep">Sweeter.</span>
           </motion.h2>
 
           {/* DESCRIPTION */}
@@ -48,7 +48,7 @@ export default function WelcomeSection() {
             className="mt-12 md:mt-14 max-w-xl text-[15px] font-normal tracking-wide leading-loose text-ink/60 md:max-w-3xl md:text-base"
           >
             A cinematic photo + video studio in Mumbai (Wadala) for rentals, photography,
-            videography &amp; editing — delivering complete production for brands, creators,
+            videography &amp; editing  delivering complete production for brands, creators,
             portraits, reels, podcasts and commercial films.
           </motion.p>
 

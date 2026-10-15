@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-// Text wordmarks for now — swap to real logo image files whenever the
+// Text wordmarks for now  swap to real logo image files whenever the
 // client sends them (same infinite-strip pattern as MovingStrip).
 const brands = [
   "RR Kabel",

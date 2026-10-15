@@ -2,13 +2,13 @@ import "./globals.css";
 import { Jost } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import BottomNav from "@/components/BottomNav";
-import Preloader from "@/components/Preloader";
+import SugarcanePreloader from "@/components/SugarcanePreloader";
 import CustomCursor from "@/components/CustomCursor";
 import PageTransition from "@/components/PageTransition";
 
 // Brand spec calls for Filson Pro (a paid font we don't have license files
-// for yet). Jost is the closest free stand-in — geometric, circular
-// counters, and — unlike most Filson-alikes on Google Fonts — a real
+// for yet). Jost is the closest free stand-in  geometric, circular
+// counters, and  unlike most Filson-alikes on Google Fonts  a real
 // italic, which the site's accent-word treatment relies on. Swap the
 // import here for the licensed Filson Pro files whenever they arrive.
 const jost = Jost({
@@ -43,10 +43,10 @@ export default function RootLayout({
         className={`${jost.className} bg-ink text-cream overflow-x-hidden antialiased`}
         suppressHydrationWarning
       >
-        <Preloader />
+        <SugarcanePreloader />
         <CustomCursor />
         <Navbar />
-        <main className="min-h-screen">
+        <main id="site-content" className="min-h-screen">
           <PageTransition>{children}</PageTransition>
         </main>
         <BottomNav />
