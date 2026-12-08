@@ -9,9 +9,8 @@ export default function PortfolioPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedVideoCategory, setSelectedVideoCategory] = useState("All");
 
-  // Full taxonomy per client's brief  categories with no photos yet show a
-  // "coming soon" placeholder instead of disappearing, since these are on
-  // the roadmap, not cut.
+  // Full taxonomy per client's brief. Categories with no content yet are
+  // hidden from the filters until something is added to them.
   const categories = [
     "All",
     "Model Shoot",
@@ -34,9 +33,6 @@ export default function PortfolioPage() {
     { src: "/images/CoupleShoot5.jpeg", category: "Wedding & Engagement Shoot" },
     { src: "/images/CoupleShoot6.jpeg", category: "Wedding & Engagement Shoot" },
 
-    { src: "/images/Food1.jpeg", category: "Food & Beverages Shoot" },
-    { src: "/images/Food2.jpeg", category: "Food & Beverages Shoot" },
-
     { src: "/images/MaternityShoot1.jpeg", category: "Maternity Shoot" },
     { src: "/images/MaternityShoot2.jpeg", category: "Maternity Shoot" },
     { src: "/images/MaternityShoot3.jpeg", category: "Maternity Shoot" },
@@ -56,58 +52,87 @@ export default function PortfolioPage() {
     { src: "/images/Product1.png", category: "Product Shoot" },
   ];
 
-  // Best-guess category per video, inferred from its title  flag any of
-  // these for correction, they weren't specified in the brief.
+  // Categories follow the label in each video's YouTube title.
   const videos = [
     {
-      title: "A-Z Money Magic Brand Reel",
-      embedUrl: "https://www.youtube.com/embed/GaPwo9tfSnc",
-      category: "Brand Videos",
+      title: "Kids pouch 1",
+      embedUrl: "https://www.youtube.com/embed/2tNNEDNK1Kk",
+      category: "Product Videos",
     },
     {
-      title: "Tool Kit Brand Video",
-      embedUrl: "https://www.youtube.com/embed/8Sb3fAFbpkw",
-      category: "Brand Videos",
+      title: "Kids Pouch 2",
+      embedUrl: "https://www.youtube.com/embed/1R2yiWZe75k",
+      category: "Product Videos",
     },
     {
-      title: "Joy Brand Reel FT. Shrutik",
-      embedUrl: "https://www.youtube.com/embed/XCs3g1sYb4A",
-      category: "Brand Videos",
+      title: "Kids Pouch 3",
+      embedUrl: "https://www.youtube.com/embed/CLqJN_3XTc4",
+      category: "Product Videos",
     },
     {
-      title: "LAKME LIPSTICK brand reel",
-      embedUrl: "https://www.youtube.com/embed/t7fyk_82fO0",
-      category: "Brand Videos",
-    },
-    {
-      title: "Bonito Designs Reel",
-      embedUrl: "https://www.youtube.com/embed/AkDUfY4_TjM",
-      category: "Brand Videos",
-    },
-    {
-      title: "Diwali Hamper",
-      embedUrl: "https://www.youtube.com/embed/MTXIwFe5GV4",
-      category: "UGC Videos",
-    },
-    {
-      title: "Sound Healing Event",
-      embedUrl: "https://www.youtube.com/embed/10k7MugjfCo",
+      title: "Dharavi Bmc Voting",
+      embedUrl: "https://www.youtube.com/embed/pseT8yF3fUM",
       category: "Event Videos",
     },
     {
-      title: "Linda Lebheirr Fridge FT. Linda",
-      embedUrl: "https://www.youtube.com/embed/SwXPPG4BlxY",
-      category: "UGC Videos",
+      title: "KYN Brand Gym",
+      embedUrl: "https://www.youtube.com/embed/s9TyWoqke1w",
+      category: "Clothing",
     },
     {
-      title: "Tat Reel",
-      embedUrl: "https://www.youtube.com/embed/8Zowsjrlcns",
-      category: "Brand Videos",
+      title: "The Toolkit",
+      embedUrl: "https://www.youtube.com/embed/kbrTuEGVxuc",
+      category: "Teaching Tutorials",
     },
     {
-      title: "DHARAVI VOTING VIDEO",
-      embedUrl: "https://www.youtube.com/embed/pW_8-IFoceM",
-      category: "Social Cause Event Videos",
+      title: "Dumadum Mast Kalankar FT. Rani Kohenur",
+      embedUrl: "https://www.youtube.com/embed/kOWtLHIbsO4",
+      category: "Music Video",
+    },
+    {
+      title: "Kisht App",
+      embedUrl: "https://www.youtube.com/embed/ydvXclzgWms",
+      category: "Ad Content",
+    },
+    {
+      title: "Bonito Designs",
+      embedUrl: "https://www.youtube.com/embed/NR8u4Xe2TYg",
+      category: "Real Estate Videos",
+    },
+    {
+      title: "Liebheur Fridge FT. Linda",
+      embedUrl: "https://www.youtube.com/embed/jmOn7UHBf9Q",
+      category: "Influencer Brand Content",
+    },
+    {
+      title: "Sound Healing",
+      embedUrl: "https://www.youtube.com/embed/b-HdO9gEids",
+      category: "Event Videos",
+    },
+    {
+      title: "Hamper 2",
+      embedUrl: "https://www.youtube.com/embed/No4nXTIb3Mc",
+      category: "Product Videos",
+    },
+    {
+      title: "Diwali Hamper 2",
+      embedUrl: "https://www.youtube.com/embed/ciNEurSjwnQ",
+      category: "Product Videos",
+    },
+    {
+      title: "KT Kids Ft Linda",
+      embedUrl: "https://www.youtube.com/embed/oHw18TxdtRE",
+      category: "Influencer Brand Content",
+    },
+    {
+      title: "Isight Seminar",
+      embedUrl: "https://www.youtube.com/embed/53TuBqGw8i4",
+      category: "Event Videos",
+    },
+    {
+      title: "GSK ft.Rani kohenur",
+      embedUrl: "https://www.youtube.com/embed/GRLYN1jat84",
+      category: "Event Videos",
     },
   ];
 
@@ -125,7 +150,23 @@ export default function PortfolioPage() {
     "Real Estate Videos",
     "Wedding & Engagement",
     "Music Video",
+    "Product Videos",
+    "Influencer Brand Content",
+    "Ad Content",
+    "Clothing",
+    "Teaching Tutorials",
   ];
+
+  // Only show filters that have at least one item.
+  const visibleCategories = categories.filter(
+    (category) =>
+      category === "All" || photos.some((photo) => photo.category === category)
+  );
+
+  const visibleVideoCategories = videoCategories.filter(
+    (category) =>
+      category === "All" || videos.some((video) => video.category === category)
+  );
 
   const filteredPhotos =
     selectedCategory === "All"
@@ -196,7 +237,7 @@ export default function PortfolioPage() {
         {/* ================= FILTER CATEGORIES ================= */}
         {activeTab === "photos" ? (
           <div className="mt-8 flex gap-3 overflow-x-auto no-scrollbar pb-2 mask-image">
-            {categories.map((category) => (
+            {visibleCategories.map((category) => (
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
@@ -214,7 +255,7 @@ export default function PortfolioPage() {
           </div>
         ) : (
           <div className="mt-8 flex gap-3 overflow-x-auto no-scrollbar pb-2 mask-image">
-            {videoCategories.map((category) => (
+            {visibleVideoCategories.map((category) => (
               <button
                 key={category}
                 onClick={() => setSelectedVideoCategory(category)}
